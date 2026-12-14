@@ -167,6 +167,19 @@
     });
   })();
 
+  // ── Fixe Mobil-CTA-Leiste (nur Handy, per CSS) ──
+  // Niedrigste Huerde: Foto-Festpreis + Termin, immer sichtbar beim Scrollen.
+  (function () {
+    var bar = document.createElement('div');
+    bar.className = 'sticky-cta';
+    bar.innerHTML =
+      '<a class="sticky-cta-main" href="https://wa.me/4917655058348?text=' +
+        encodeURIComponent('Hallo, ich hätte gerne ein Festpreis-Angebot. Ich schicke Fotos meines Fahrzeugs. Fahrzeug: ... Gewünschte Leistung: ...') +
+        '" target="_blank" rel="noopener">📸 Angebot in 2 Min.</a>' +
+      '<a class="sticky-cta-book" href="buchen.html">Termin buchen</a>';
+    document.body.appendChild(bar);
+  })();
+
   // Unterseiten (ohne das Video-Hero der Startseite) → Navbar dauerhaft solide
   if (!document.querySelector('.hero-video')) {
     var nb = document.querySelector('.navbar');
